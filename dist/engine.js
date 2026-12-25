@@ -1,9 +1,10 @@
 import { lessons } from './course.js';
 import { signs, byCode } from './signs.js';
+import { readings } from './readings.js';
 
 export function initial() {
   return {version:1, level:0, favSigns:[], favLessons:[], scores:{}, drafts:{}, cards:{},
-    practice:{count:0,correct:0}, days:[], name:'', large:false};
+    readings:{}, practice:{count:0,correct:0}, days:[], name:'', large:false};
 }
 export function localDay(d=new Date()) {
   return [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-');
@@ -44,6 +45,7 @@ export function nextLesson(s,level=s.level) {
 }
 export function xp(s) {
   return Object.values(s.scores).reduce((a,b)=>a+5*b,0) + s.practice.correct*2 +
+    Object.values(s.readings).reduce((a,r)=>a+5*(r.best??0),0) +
     Object.values(s.cards).reduce((a,c)=>a+c.box*2,0);
 }
 export function endLesson(state,id,score) {
@@ -93,6 +95,31 @@ export function filterSigns(pool, input) {
   return (key.length===1 && strong.length) ? strong : strong.concat(weak);
 }
 
+export function newReading(best=null) {
+  return {best, picks:[], feedback:false};
+}
+export function readingCorrect(step,pick) {
+  return step.type==='order' ? pick.every((value,j)=>j===value) : pick===step.correct;
+}
+function validPick(step,pick) {
+  const index=n=>Number.isInteger(n) && n>=0 && n<step.options.length;
+  if(step.type!=='order') return index(pick);
+  return Array.isArray(pick) && pick.length===step.options.length &&
+    new Set(pick).size===pick.length && pick.every(index);
+}
+export const readingScore=(item,r)=>r.picks.filter((p,j)=>readingCorrect(item.steps[j],p)).length;
+export const readingOver=(item,r)=>r?.picks.length===item.steps.length && !r.feedback;
+export function answerReading(state,item,pick) {
+  const r=state.readings[item.id]??=newReading();
+  const q=item.steps[r.picks.length];
+  if(!q || r.feedback || !validPick(q,pick)) return false;
+  r.picks.push(Array.isArray(pick)?pick.slice():pick);
+  r.feedback=true;
+  if(r.picks.length===item.steps.length) r.best=Math.max(r.best??0,readingScore(item,r));
+  recordDay(state);
+  return true;
+}
+
 // Une sauvegarde importée ne peut fournir ni balisage, ni contenu de cours.
 export function parseBackup(text) {
   const data=JSON.parse(text);
@@ -121,6 +148,19 @@ export function parseBackup(text) {
     valid(isID(id) && Array.isArray(d.results) && d.results.length<=4 && d.results.every(v=>typeof v==='boolean'));
     s.drafts[id]={results:d.results, feedback:d.feedback===true && d.results.length>0};
     valid(d.results.length<4 || s.drafts[id].feedback);
+  }
+  // Les sauvegardes de la version 1.0 ne comportaient pas d’atelier.
+  if(data.readings!==undefined) {
+    valid(data.readings && typeof data.readings==='object' && !Array.isArray(data.readings));
+    for(const [id,r] of Object.entries(data.readings)) {
+      const item=readings.find(x=>x.id===id);
+      valid(item && Array.isArray(r?.picks) && r.picks.length<=item.steps.length &&
+        r.picks.every((p,j)=>validPick(item.steps[j],p)));
+      valid(typeof r.feedback==='boolean' && (!r.feedback || r.picks.length>0));
+      valid(r.best===null || integer(r.best,item.steps.length));
+      if(r.picks.length===item.steps.length) valid(r.best!==null && r.best>=readingScore(item,r));
+      s.readings[id]={picks:r.picks,feedback:r.feedback,best:r.best};
+    }
   }
   const {count,correct}=data.practice;
   valid(integer(count) && integer(correct,count));

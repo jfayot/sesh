@@ -33,9 +33,9 @@ test('4 niveaux de 6 leçons, 96 exercices corrigés et toutes les séquences jo
   }
 });
 test('les signes de chaque leçon et corrigé possèdent une fiche',()=>{
-  assert.equal(signs.length,75);
-  assert.equal(Object.keys(byGlyph).length,75);
-  assert.equal(Object.keys(byCode).length,75);
+  assert.equal(signs.length,77);
+  assert.equal(Object.keys(byGlyph).length,77);
+  assert.equal(Object.keys(byCode).length,77);
   for(const glyph of JSON.stringify(lessons).match(/[\u{13000}-\u{1342f}]/gu)) assert.ok(byGlyph[glyph],glyph);
   for(const s of signs) {
     assert.equal([...s.glyph].length,1);
@@ -92,7 +92,7 @@ test('révisions par jours locaux, répétition et intervalles bornés',()=>{
   assert.deepEqual(s.cards[g],{box:1,due:'2027-01-01'});
   assert.equal(dueSigns(s,localDay(day)).length,0);
   assert.equal(dueSigns(s,'2027-01-01').length,1);
-  assert.equal(deck(s,'new').length,74);
+  assert.equal(deck(s,'new').length,76);
   const learned=schedule(s.cards[g],true,day);
   assert.deepEqual(learned,{box:2,due:'2027-01-03'});
   assert.deepEqual(schedule(learned,false,day),{box:0,due:'2026-12-31'});

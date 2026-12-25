@@ -25,7 +25,20 @@ Pour héberger l’application sur un autre serveur statique, servez le contenu 
 
 Chaque niveau contient six leçons accessibles librement. Chaque leçon propose quatre exercices corrigés, dont une reconstitution. Trois bonnes réponses valident la leçon. Le meilleur score et les tentatives en cours sont conservés.
 
-Le dictionnaire de 75 signes renvoie aux codes de Gardiner. Les signes d’un exemple de cours ouvrent leur fiche. Les favoris servent à composer des séances personnalisées. L’entraînement libre comprend la reconnaissance, la saisie des consonnes avec signes diacritiques et des quiz par niveau.
+Le dictionnaire de 77 signes renvoie aux codes de Gardiner. Les signes d’un exemple de cours ouvrent leur fiche. Les favoris servent à composer des séances personnalisées. L’entraînement libre comprend la reconnaissance, la saisie des consonnes avec signes diacritiques et des quiz par niveau.
+
+## Atelier de lecture
+
+Ouvrez **Atelier de lecture** ou ajoutez `#atelier` à l’adresse de l’application. Les quatre lectures sont indépendantes et accessibles dès le départ. Sélectionnez une zone sur la photographie ou son bouton sous la question. Un agrandissement permet d’examiner l’inscription. Chaque lecture comporte cinq étapes avec indices et corrigés, jusqu’à la reconstitution du nom ou de la traduction.
+
+| Niveau | Objet et notice du Metropolitan Museum of Art | Travail proposé |
+| --- | --- | --- |
+| Débutant | [Éclat de calcaire, 23.3.4](https://www.metmuseum.org/art/collection/search/545148) | Reconnaître la croix ânkh, le pilier djed et le sceptre ouas. |
+| Intermédiaire | [Scarabée de Thoutmosis III, 09.180.942](https://www.metmuseum.org/art/collection/search/557076) | Lire le nom de couronnement malgré l’antéposition honorifique. |
+| Avancé | [Scarabée d’Hatchepsout, 27.3.271](https://www.metmuseum.org/art/collection/search/559844) | Distinguer les titres, le cartouche de Maâtkarê et le souhait final. |
+| Approfondi | [Stèle de Mérenptah, 04.2.533](https://www.metmuseum.org/art/collection/search/556552) | Analyser le début de la première ligne de la formule d’offrande à Osiris. |
+
+Les signes sont normalisés pour la lecture. Le dernier atelier porte sur un extrait de la stèle. Le bilan conserve le meilleur score et permet de retrouver chaque groupe sur la photographie. Chaque réponse juste du meilleur essai terminé vaut 5 XP.
 
 ## Données
 
@@ -33,24 +46,28 @@ Le navigateur conserve la progression sous la clé `sesh:course:v1` de `localSto
 
 Les cartes à revoir reviennent le jour même. Un rappel réussi programme les rencontres suivantes à 1, 3, 7, 14 puis 30 jours. Les échéances et la série sont calculées en jours calendaires locaux.
 
+Les sauvegardes de la version 1.0 restent importables. Le champ facultatif `readings` associe à chaque identifiant de lecture les réponses validées, l’état de la correction et le meilleur score. Une réponse en cours d’assemblage est enregistrée après validation.
+
 ## Développement
 
 ```sh
 npm test
 ```
 
-Les tests utilisent le module `node:test` et couvrent la structure des 96 exercices, les renvois aux fiches, la génération des quiz, les accents, les scores, les révisions et les sauvegardes.
+Les tests utilisent le module `node:test` et couvrent les 96 exercices du parcours, les 20 étapes de l’atelier, les repères sur les photos, les renvois aux fiches, la génération des quiz, les accents, les scores, les révisions et les sauvegardes.
 
 | Fichier | Contenu |
 | --- | --- |
 | `dist/course.js` | Leçons, exemples, questions et corrigés |
+| `dist/readings.js` | Notices, extraits, exercices et coordonnées des repères en pourcentage |
+| `dist/atelier.js`, `dist/atelier.css` | Galerie, zoom, exercices sur photos et bilans de lecture |
 | `dist/signs.js` | Répertoire des signes, de leurs valeurs de travail et de leurs codes |
 | `dist/engine.js` | Moteur des exercices, révisions et validation des sauvegardes |
 | `dist/app.js` | Navigation, rendu HTML et interactions |
 | `dist/style.css`, `dist/icons.js` | Interface et icônes |
-| `dist/assets/` | Illustrations et polices locales avec leurs licences |
+| `dist/assets/` | Illustrations, photographies et polices locales avec leurs licences |
 | `server.js` | Serveur de développement |
-| `tests/sesh.test.js` | Tests automatisés |
+| `tests/sesh.test.js`, `tests/atelier.test.js` | Tests automatisés |
 
 Dans les exemples, une barre oblique empile les signes, une barre verticale sépare des lignes, un tilde initial inverse la ligne et un arobase initial entoure un nom d’un cartouche. Les identifiants des leçons correspondent à leur position dans le cours. Si vous modifiez cet ordre, prévoyez la migration des sauvegardes.
 
@@ -65,3 +82,5 @@ Les graphies sont normalisées, souvent linéarisées, et des espaces facilitent
 - Pour approfondir, Pierre Grandet et Bernard Mathieu, *Cours d’égyptien hiéroglyphique*, et James P. Allen, *Middle Egyptian*.
 
 Les polices DM Sans, Lora, Noto Sans et Noto Sans Egyptian Hieroglyphs sont livrées en WOFF. Les textes de licence SIL Open Font License 1.1 accompagnent ces fichiers dans `dist/assets/fonts/`.
+
+Les quatre photographies de `dist/assets/met/` proviennent des notices du tableau ci-dessus, identifiées comme relevant du domaine public par le [programme Open Access du Met](https://www.metmuseum.org/about-the-met/policies-and-documents/open-access). The Metropolitan Museum of Art, New York, Rogers Fund, 1923, 1909 et 1927, et don de Darius Ogden Mills, 1904. Le navigateur superpose les repères aux images locales.

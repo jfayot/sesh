@@ -1,6 +1,7 @@
 import { lessons, levels } from './course.js';
 import { signs, families, byCode, byGlyph } from './signs.js';
 import { icon as i, rank } from './icons.js';
+import { createWorkshop, workshopLink, workshopProgress } from './atelier.js';
 import { initial, parseBackup, recordDay, localDay, streak, xp, completed, courseAt, nextLesson,
   endLesson, dueSigns, schedule, deck, filterSigns, shuffle, scrambled, matches, signQuiz } from './engine.js';
 
@@ -42,6 +43,7 @@ const line=(n,max)=>`<span class="meter" aria-hidden="true"><span style="width:$
 const art=(index)=>`<span class="art a${index}" style="--x:${(index%3)*50}%;--y:${Math.floor(index/3)*50}%" aria-hidden="true"></span>`;
 const menu=[
   ['parcours','map','Mon parcours'],
+  ['atelier','museum','Atelier de lecture'],
   ['dictionnaire','book','Dictionnaire'],
   ['entrainement','target','Entraînement'],
   ['revisions','layers','Révisions'],
@@ -51,6 +53,7 @@ const menu=[
   ['parametres','gear','Paramètres']
 ];
 const current=()=>location.hash.slice(1).split('/');
+const workshop=createWorkshop({main,modal,popup,inscription,breadcrumbs,btn,link,line,save,layout});
 function layout(view,title) {
   const n=streak(state.days);
   const tab=menu.find(x=>x[0]===view) || menu[0];
@@ -59,9 +62,9 @@ function layout(view,title) {
   document.body.classList.toggle('large',state.large);
   $('#side').innerHTML=`<div class="brandbox"><a class="brand" href="#parcours"><img src="./assets/eye.svg" alt="" width="50" height="44">Sesh</a>
     ${clickIcon('menu-close','x','Fermer le menu','round mobile')}</div>
-    <nav aria-label="Apprentissage">${menu.slice(0,6).map(nav).join('')}</nav>
+    <nav aria-label="Apprentissage">${menu.slice(0,7).map(nav).join('')}</nav>
     <div class="bank"></div>
-    <nav class="bottom" aria-label="Aide et réglages">${menu.slice(6).map(nav).join('')}</nav>`;
+    <nav class="bottom" aria-label="Aide et réglages">${menu.slice(7).map(nav).join('')}</nav>`;
   $('#head').innerHTML=`<div class="titlebar">${clickIcon('menu','menu','Ouvrir le menu','mobile round','aria-controls="side" aria-expanded="false"')}
     <h1>${tab[2]}</h1></div>
     <div class="stats"><a href="#progression" title="Série de jours d’étude">${i('flame',23)}<b>${n}<span> ${n>1?'jours':'jour'}</span></b></a>
@@ -115,7 +118,8 @@ function home() {
     ${levels.map((x,j)=>btn('level',rank(j)+x.name,'level'+(j===lv?' active':''),`data-id="${j}" aria-pressed="${j===lv}"`)).join('')}
   </div>
   <a href="#progression" class="completion" title="Progression du niveau">${line(count,6)}<span>${count}/6 leçons</span></a></div>
-  <section aria-label="Leçons du niveau ${lv+1}">${cards(list)}</section>`;
+  <section aria-label="Leçons du niveau ${lv+1}">${cards(list)}</section>
+  ${workshopLink(state,lv)}`;
 }
 const isGlyph=s=>/[\u{13000}-\u{1342f}]/u.test(s);
 function inscription(raw, interactive=false) {
@@ -363,8 +367,9 @@ function progress() {
         <summary>${rank(j)} ${level.name} ${line(n,6)} <span>${n}/6</span>${i('down',18)}</summary>
         ${list.map(l=>link('lecon/'+(l.id+1),`<span>${l.title}</span><b>${state.scores[l.id]!==undefined?state.scores[l.id]+'/4':state.drafts[l.id]?'En cours':'—'}</b>`,'result-line')).join('')}</details>`;
     }).join('')}
+    ${workshopProgress(state,line)}
     <details class="paper"><summary>Comment sont comptés les points et les jours ?</summary>
-    <p>Les points d’expérience (XP) reflètent tes meilleurs scores en leçon (5 par réponse juste), tes réponses correctes en entraînement (2 par réponse) et la mémorisation actuelle des cartes (2 par palier, jusqu’à 10 par carte). Une carte à réapprendre revient à zéro.</p>
+    <p>Les points d’expérience (XP) reflètent tes meilleurs scores en leçon et en atelier (5 par réponse juste), tes réponses correctes en entraînement (2 par réponse) et la mémorisation actuelle des cartes (2 par palier, jusqu’à 10 par carte). Une carte à réapprendre revient à zéro.</p>
     <p>Ta série augmente les jours où tu réponds à un exercice ou évalues une carte. Tu as étudié pendant ${plural(state.days.length,'jour')} et répondu à ${plural(state.practice.count,'question')} en entraînement libre.</p></details>`;
 }
 function sources() {
@@ -373,7 +378,9 @@ function sources() {
     ['Université de Liège · Stéphane Polis','Les unilitères','Une présentation en français des signes qui notent une seule consonne (PDF).','https://lms.fun-mooc.fr/asset-v1%3Aulg%2B108024%2Bsession01%2Btype%40asset%2Bblock/6.2_Unilite_res.pdf'],
     ['Egyptian Hieroglyphs','Le répertoire de Gardiner','Comparer le dessin, le code et les différents emplois d’un signe.','https://www.egyptianhieroglyphs.net/gardiners-sign-list/'],
     ['Egyptian Hieroglyphs','Les noms en moyen égyptien','Approfondir le genre, le nombre et le génitif.','https://www.egyptianhieroglyphs.net/egyptian-hieroglyphs/lesson-2/'],
+    ['Metropolitan Museum of Art','Le dessin du scribe','Observe la grille sous les signes de vie, de stabilité et de puissance.','https://www.metmuseum.org/art/collection/search/545148'],
     ['Metropolitan Museum of Art','Le scarabée de Thoutmosis III','Repère le nom Menkhéperrê sous le scarabée.','https://www.metmuseum.org/art/collection/search/557076'],
+    ['Metropolitan Museum of Art','Le scarabée d’Hatchepsout','Distingue les titres royaux du cartouche de Maâtkarê.','https://www.metmuseum.org/art/collection/search/559844'],
     ['Metropolitan Museum of Art','La stèle de Mérenptah','Observe la table d’offrandes et les trois lignes qui invoquent Osiris, sous la scène.','https://www.metmuseum.org/art/collection/search/556552'],
     ['Metropolitan Museum of Art','Une stèle au nom effacé','L’ouverture de la formule est préservée, le nom du propriétaire est illisible.','https://www.metmuseum.org/art/collection/search/556778']
   ];
@@ -386,6 +393,9 @@ function sources() {
     <div class="resources">${sources.map(([author,title,desc,url])=>`<a href="${url}" class="paper" target="_blank" rel="noopener noreferrer">
       <small>${author}</small><h3>${title}</h3><span>${desc}</span></a>`).join('')}</div>
     <p class="muted">Les notices et les cours sont en anglais, sauf indication contraire. Les liens s’ouvrent dans un nouvel onglet.</p>
+    <details class="paper"><summary>Photographies de l’atelier</summary>
+      <p>The Metropolitan Museum of Art, New York. Images du domaine public diffusées en Open Access. Les repères de l’atelier se superposent aux photographies originales.</p>
+      <p>Rogers Fund, 1923 (23.3.4), 1909 (09.180.942) et 1927 (27.3.271). Don de Darius Ogden Mills, 1904 (04.2.533).</p></details>
     <details class="paper"><summary>Crédits des polices</summary>
       <p>Les polices sont intégrées à l’application sous licence SIL Open Font License 1.1.</p>
       <p><a class="source" href="./assets/fonts/DM-Sans-OFL.txt">DM Sans</a> · <a class="source" href="./assets/fonts/Lora-OFL.txt">Lora</a> · <a class="source" href="./assets/fonts/Noto-OFL.txt">Noto Sans et Noto Sans Egyptian Hieroglyphs</a></p></details>
@@ -424,7 +434,8 @@ function route() {
   if(l) {
     if(mode==='exercices') beginQuiz(l.questions,l.title,l);
     else lessonView(l);
-  } else if(v==='dictionnaire') dictionary();
+  } else if(v==='atelier') workshop.enter(state,id);
+  else if(v==='dictionnaire') dictionary();
   else if(v==='entrainement') {
     if(id&&/^(lecture|ecriture|[0-3])$/.test(id)) practice(id);
     else training();
@@ -505,6 +516,7 @@ document.addEventListener('click',e=>{
   const el=e.target.closest('button[data-action]');
   if(!el||el.disabled)return;
   const {action,id}=el.dataset;
+  if(action.startsWith('ac-')) return workshop.act(action,Number(id),el);
   switch(action) {
     case 'menu':toggleMenu(true);break;
     case 'menu-close':toggleMenu(false);break;
@@ -577,6 +589,27 @@ document.addEventListener('keydown',e=>{
     if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
     else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
   }
+});
+// Préserver le travail d’un autre onglet sans interrompre une réponse en cours.
+window.addEventListener('storage',event=>{
+  if(event.key!==storageKey || blocked) return;
+  let latest;
+  try { latest=parseBackup(localStorage.getItem(storageKey)); } catch { return; }
+  const [view,id,mode]=current();
+  const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  const sameReading=same(latest.readings[id],state.readings[id]);
+  const lesson=view==='lecon' && lessons[Number(id)-1];
+  const lessonChanged=lesson && !same(latest.drafts[lesson.id],state.drafts[lesson.id]);
+  if(view==='atelier' && sameReading && Object.hasOwn(state.readings,id)) latest.readings[id]=state.readings[id];
+  Object.assign(state,latest);
+  if(view==='atelier' && (!id || !sameReading)) workshop.enter(state,id);
+  if(view==='progression') progress();
+  if(view==='parcours' || !view) home();
+  if(lessonChanged) {
+    if(mode==='exercices' && state.drafts[lesson.id]) beginQuiz(lesson.questions,lesson.title,lesson);
+    else lessonView(lesson);
+  }
+  if(!document.body.classList.contains('opened')) layout(view,lesson?.title);
 });
 window.addEventListener('hashchange',route);
 route();

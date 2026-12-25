@@ -58,6 +58,8 @@ group(2, [
   ['S38','𓋾','Sceptre recourbé','ḥqꜣ','La crosse est un insigne du pouvoir. Elle peut écrire « souverain » ou « gouverner ».']
 ]);
 group(3, [
+  ['C10','𓁦','Maât assise','Mꜣꜥt','La plume permet de reconnaître la déesse Maât. Cherche-la dans le cartouche de Maâtkarê, le nom de couronnement d’Hatchepsout.'],
+  ['S12','𓋞','Collier de perles','nbw','Le large collier désigne l’or. Sous le cartouche de Thoutmosis III, on distingue ses pendants.'],
   ['N5','𓇳','Disque solaire','rꜥ','Le disque au point central désigne le soleil ou le dieu Rê. Il peut aussi classer les mots du temps.'],
   ['G5','𓅃','Faucon','Ḥr','Le faucon peut représenter le dieu Horus. L’orientation de son bec est un bon indice de lecture.'],
   ['N1','𓇯','Voûte céleste','pt','Le ciel peut être écrit avec ce signe seul ou avec p et t, suivis du ciel comme déterminatif.'],

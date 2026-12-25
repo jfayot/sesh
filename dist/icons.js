@@ -18,6 +18,8 @@ const paths={
   rotate:'M4 5v6h6M4 11a8 8 0 1 1 2 7',
   flip:'M12 2v20M3 7l5-3v16l-5-3zM21 7l-5-3v16l5-3z',
   pen:'m15 5 4 4M4 16 17 3q1-1 2 0l2 2q1 1 0 2L8 20l-5 1z',
+  museum:'M2 9h20L12 3 2 9ZM3 21h18M5 18h14M6 9v9m6-9v9m6-9v9',
+  expand:'M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6',
   info:'M22 12a10 10 0 1 1-10-10 10 10 0 0 1 10 10ZM12 11v6M12 7v.35',
   trash:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7',
   trophy:'M6 3h12v5q0 8-6 8T6 8ZM6 5H2q0 8 5 8M18 5h4q0 8-5 8M12 16v5m-5 0h10',

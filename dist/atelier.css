@@ -1,0 +1,138 @@
+/* Galerie de l’atelier */
+.gallery-link,.exhibit,.exhibit-state,.exhibit-state strong,.museum-note,.magnify,.zone-letter,.clue summary,
+.exhibit .eyebrow,.review-step summary{display:flex;align-items:center}
+.gallery-link{margin-block:var(--gap);padding:0 24px 0 0;gap:20px;line-height:1.4}
+.gallery-link img{width:96px;height:92px;object-fit:cover}
+.gallery-link span{display:grid;gap:4px}
+.gallery-link strong{font-size:1.14rem}
+.gallery-link svg{margin-left:auto;color:var(--green)}
+.exhibits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.exhibit{padding:0;align-items:stretch}
+.exhibit:hover,.gallery-link:hover{border-color:#9dc8be;box-shadow:0 5px 16px #163c3910;transform:translateY(-2px)}
+.exhibit-cover{width:36%;position:relative;flex-shrink:0;overflow:hidden}
+.exhibit-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.exhibit:hover img{transform:scale(1.035)}
+.exhibit-copy{display:flex;flex-direction:column;flex:1;padding:clamp(20px,1.9vw,30px);min-height:250px}
+.exhibit .eyebrow{gap:9px;font-size:.75rem}
+.exhibit h2{margin:.85rem 0 .55rem;font-size:clamp(1.27rem,1.65vw,1.65rem);text-wrap:balance}
+.exhibit p{font-size:1rem;line-height:1.48;margin:0 0 1.3rem}
+.exhibit-state{gap:5px;margin-top:auto;font-size:.875rem;color:var(--muted)}
+.exhibit-state strong{margin-left:auto;color:var(--green);gap:6px}
+.museum-note{margin-top:22px;gap:10px;font-size:.93rem;color:var(--muted);max-width:825px}
+/* La photo et ses cadres partagent toujours le même repère. */
+.workshop{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:start;gap:var(--gap)}
+.reference{position:sticky;top:18px;text-align:center}
+.specimen{padding:0;margin:0}
+.photo-ground{display:grid;place-items:center;position:relative;background:#fff}
+.photo-ground[data-item="ostracon"]{background:#ccc8c5}
+.photo-ground[data-item="thoutmosis"]{background:#f0efed}
+.photo-ground[data-item="merenptah"]{background:linear-gradient(#666563,#393836)}
+.artifact{position:relative;width:min(100%,calc(53dvh * var(--ratio)));aspect-ratio:var(--ratio)}
+.artifact img{display:block;width:100%;height:auto}
+.highlight,.hotspot{position:absolute;display:block;border:2px solid #ffc96c;border-radius:6px;
+  box-shadow:0 0 0 1px #502d15ac,0 1px 5px #36140977,inset 0 0 0 1px #502d1570}
+.highlight{pointer-events:none}
+.hotspot span,.zone-letter{display:grid;place-items:center;line-height:1;font-size:.8rem;border-radius:50%;
+  font-weight:700;color:white;background:var(--dark);width:26px;height:26px}
+.hotspot span{position:absolute;top:-2px;left:50%;transform:translate(-50%,-68%);border:2px solid #ffd787}
+.hotspot:hover,.hotspot:focus-visible{background:#ffdf8a3d;border-color:#fffdf7}
+.hotspot:hover span{background:var(--green)}
+.magnify{position:absolute;top:13px;right:13px;justify-content:center;width:42px;height:42px;border-radius:50%;background:#fffffff5;
+  box-shadow:0 1px 8px #18352e26;border:1px solid #11294115}
+.magnify:hover{background:#fff0d4}
+.specimen figcaption{display:grid;padding:16px;line-height:1.5;border-top:1px solid var(--line);font-size:.92rem;color:var(--muted)}
+.specimen figcaption strong{font-size:1.03rem;color:var(--ink)}
+.specimen .source{margin-top:4px}
+.related{margin-top:10px;font-size:.93rem}
+.photo-dialog{max-width:min(880px,94vw);padding:1.2rem}
+.photo-dialog .heading,.photo-dialog .actions{margin:0}
+.photo-dialog h2{font-size:1.22rem}
+.photo-window{margin:12px 0;overflow:auto;max-height:62dvh;background:#f1f0eb;border-radius:12px;overscroll-behavior:contain}
+.photo-window .artifact{width:min(100%,calc(62dvh * var(--ratio)));margin:auto}
+.photo-window.magnified .artifact{width:max(155%,calc(110dvh * var(--ratio)))}
+/* Exercices et corrigés */
+.atelier-step{text-align:center}
+.atelier-step .exercise-head{margin-bottom:1.3rem}
+.atelier-step h2{font-size:clamp(1.31rem,1.85vw,1.7rem);line-height:1.27;margin-bottom:1.05rem;text-wrap:pretty}
+.workshop .sample{padding:.75rem}
+.workshop .inscription{font-size:calc(3.2rem * var(--sign-size))}
+.workshop .long{font-size:calc(clamp(1.55rem,2.1vw,2.16rem) * var(--sign-size))}
+.workshop .glyph-line{gap:.22em}
+.workshop .option{min-height:49px;font-size:1rem}
+.workshop .option:has(.zone-letter){justify-content:flex-start;gap:12px}
+.clue{margin:.55rem auto .82rem}
+.clue summary{justify-content:center;gap:7px;list-style:none;padding:.55rem;color:var(--green);font-size:.94rem}
+.clue summary::-webkit-details-marker,.review-step summary::-webkit-details-marker{display:none}
+.clue[open] summary svg:last-child{transform:rotate(180deg)}
+.clue p{font-size:.94rem;line-height:1.5;text-align:left;background:#fef2db;border-radius:10px;padding:12px 16px;margin:0}
+.atelier-step .smalltip,.inspect-tip{display:block;margin:.75rem auto 1rem;font-size:.91rem;color:var(--muted);line-height:1.45}
+.atelier-step .chip,.atelier-step .slot{min-height:44px;font-size:.98rem;padding:.54rem .74rem}
+.atelier-step .pieces,.atelier-step .arranged{gap:8px}
+.atelier-step .correction{margin:1rem 0;font-size:.97rem}
+.translation h2{margin-top:.7rem}
+.translation h3{margin:1.8rem 0 .7rem}
+.interpretation{margin:1.1rem 0;padding:16px;background:#edf6f1;border-radius:12px;color:var(--green)}
+.interpretation strong{font-size:1.1rem}
+.interpretation>div{text-align:center;margin:0 0 .6rem}
+.interpretation .inscription{font-size:calc(2rem * var(--sign-size))}
+.interpretation p{color:var(--ink);margin:.5rem 0 0}
+.translation .actions{justify-content:flex-start}
+.review-step{border-top:1px solid var(--line);padding:.8rem 0}
+.review-step summary{padding:0;list-style:none;gap:8px;line-height:1.4}
+.review-step .sample{margin:12px 0}
+.review-step .inscription{font-size:calc(1.9rem * var(--sign-size))}
+.clear{color:var(--green)}
+.mistake{color:#ab4329}
+@media(min-width:951px) and (max-width:1210px){
+  nav a[href="#atelier"]{gap:10px;letter-spacing:-.03em}
+  .exhibit-copy{padding:18px}
+  .exhibit-cover{width:33%}
+  .exhibit .eyebrow{font-size:.75rem}
+  .exhibit-copy p{line-height:1.42}
+}
+@media(max-width:900px){
+  .exhibits{grid-template-columns:1fr}
+  .exhibit-copy{min-height:205px}
+  .exhibit-cover{width:30%}
+}
+@media(max-width:740px){
+  .workshop{grid-template-columns:minmax(0,1fr);gap:14px}
+  .reference{position:static;display:contents}
+  .reference .related{order:3;margin:0}
+  .photo-ground .artifact{width:min(100%,calc(clamp(235px,34dvh,330px) * var(--ratio)))}
+  .specimen figcaption{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:3px 10px;padding:10px;font-size:.83rem}
+  .specimen figcaption strong{display:none}
+  .specimen .source{margin:0}
+  .photo-dialog{padding:12px}
+  .photo-dialog h2{font-size:1.04rem}
+  .photo-dialog .actions{gap:8px}
+  .photo-dialog .actions button{padding:.55rem .72rem;min-height:42px;font-size:.87rem}
+  .atelier-step .exercise-head{margin-bottom:.8rem}
+  .atelier-step h2{margin-bottom:.75rem}
+  .atelier-step .inscription{font-size:calc(2.5rem * var(--sign-size))}
+  .workshop .inscription.long{font-size:calc(1.46rem * var(--sign-size))}
+  .atelier-step .options{gap:9px}
+  .clue{margin:.3rem auto .55rem}
+  .translation .actions>*{flex:1 0 auto}
+}
+@media(max-width:540px){
+  .exhibits{gap:15px}
+  .exhibit-cover{width:32%}
+  .exhibit-copy{padding:16px 14px;min-height:207px}
+  .exhibit h2{font-size:1.14rem;margin:.5rem 0}
+  .exhibit p{margin:0 0 .7rem}
+  .exhibit .eyebrow{font-size:.75rem;gap:5px}
+  .exhibit-state{font-size:.875rem}
+  .gallery-link{gap:12px;padding-right:12px}
+  .gallery-link img{width:74px}
+  .gallery-link small{font-size:.875rem}
+  .gallery-link strong{font-size:1rem}
+  body:has(nav a[href="#atelier"][aria-current]) .stats a:first-child{display:none}
+}
+@media(max-width:380px){
+  .exhibit-copy{padding:16px 12px}
+  .exhibit-cover{width:30%}
+  .atelier-step{padding:16px}
+  .workshop .inscription.long{font-size:calc(1.23rem * var(--sign-size))}
+  body:has(nav a[href="#atelier"][aria-current]) .stats a:not(.avatar){display:none}
+}
